@@ -9,9 +9,10 @@
 <style>
   html,body{margin:0;height:100%;background:#efe8da;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;animation:fadein 2.6s ease .1s forwards}
-  nav{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;opacity:0;animation:fade 3s ease 1.2s forwards;z-index:2}
+  nav{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;opacity:0;animation:fade 3s ease 1.2s forwards;z-index:2}
   nav a{font-family:"Cormorant Garamond","Iowan Old Style",Georgia,serif;font-size:1rem;letter-spacing:.3em;text-transform:lowercase;font-style:italic;color:#17110d;text-decoration:none;padding:.6em 1em;border-bottom:1px solid rgba(23,17,13,.35);text-shadow:0 0 10px rgba(244,240,228,.9)}
   nav a:hover{border-bottom-color:#b3262b;color:#b3262b}
+
   @keyframes fadein{to{opacity:1}}
   .title{
     position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -25,6 +26,7 @@
   p{margin:0;font-style:italic;font-size:clamp(1rem,2.6vw,1.35rem);letter-spacing:.24em;text-transform:lowercase;opacity:.95}
   @keyframes fade{to{opacity:1}}
   @media (prefers-reduced-motion:reduce){.title{animation-duration:.01s}}
+  nav a+a{margin-left:1.2em}
 </style>
 </head>
 <body>
@@ -34,7 +36,8 @@
   <svg viewBox="0 0 200 14" aria-hidden="true"><path d="M1 8 C40 1 100 11 199 4 C110 14 45 9 1 8Z" fill="#b3262b"/></svg>
   <p>Coming soon</p>
 </main>
-<nav><a href="about.html">about</a></nav>
+<nav><a href="about.html">about</a><a href="https://forms.gle/hEr4ujTmM8iDsDjn8">join</a></nav>
+
 <script>
 (() => {
   const cv = document.getElementById('c'), mctx = cv.getContext('2d'); let ctx = mctx;
