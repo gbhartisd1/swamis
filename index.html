@@ -79,7 +79,7 @@
     fc.width = W * DPR; fc.height = H * DPR; fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const h1 = document.querySelector('h1').getBoundingClientRect(), pp = document.querySelector('.title p').getBoundingClientRect();
     titleBox = { l: Math.min(h1.left, pp.left), r: Math.max(h1.right, pp.right), t: h1.top, b: pp.bottom };
-    P = { cx: W / 2, cy: H / 2, rx: W * .495 / 1.07, ry: H * .495 / 1.07 };
+    P = { cx: W / 2, cy: H / 2, rx: W * .495 / 1.07, ry: H * .43 / 1.07 };
     const s = Math.min(W, H);
 
     // ----- static base: earth + pond -----
