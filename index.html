@@ -27,6 +27,10 @@
   @keyframes fade{to{opacity:1}}
   @media (prefers-reduced-motion:reduce){.title{animation-duration:.01s}}
   nav a+a{margin-left:1.2em}
+  .social{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;z-index:2;opacity:0;animation:fade 3s ease 1.2s forwards}
+  .social a{padding:11px;color:#17110d}
+  .social a:hover{color:#b3262b}
+  .social svg{display:block;width:22px;height:22px;margin:0;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
   @media (max-width:960px){
     nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 1.4em;padding:0 1.5em;bottom:max(12px,env(safe-area-inset-bottom))}
     nav a{padding:.35em 0;letter-spacing:.1em;border-bottom:0}
@@ -42,6 +46,10 @@
   <p>Coming soon</p>
 </main>
 <nav><a href="artists.html">artists</a><a href="exhibitions.html">exhibitions</a><a href="collect.html">collect</a><a href="bar.html">bar &amp; lounge</a><a href="news.html">news</a><a href="about.html">about</a><a href="https://forms.gle/hEr4ujTmM8iDsDjn8">join</a></nav>
+<div class="social">
+  <a href="https://www.instagram.com/swamiscollective" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".5"/></svg></a>
+  <a href="https://www.youtube.com/@swamiscollective" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.8"/><path d="M10.2 9.3v5.4l4.6-2.7z"/></svg></a>
+</div>
 
 <script>
 (() => {

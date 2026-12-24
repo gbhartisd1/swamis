@@ -96,5 +96,9 @@ time{color:var(--quiet)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding:3.5rem var(--edge);background:var(--ink);color:var(--cream)}
 footer a{padding:.4rem 0}
 footer a:first-child{font-size:1.5rem}
+.social{display:flex;align-self:center;margin-right:-11px}
+.social a,footer .social a:first-child{display:block;padding:11px;font-size:1rem}
+.social svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+.social a:hover{color:#ee7a1c}
 .bar footer{border-top:1px solid #4d443c}
-@media(max-width:700px){footer{flex-direction:column}}
+@media(max-width:700px){footer{flex-direction:column}.social{align-self:flex-start;margin:.5rem 0 0 -11px}}
