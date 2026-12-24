@@ -1,0 +1,104 @@
+/* Swamis Collective: the look of every page except the pond (index.html) */
+
+@font-face{font-family:"Gentium Book Plus";src:url(font-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gentium Book Plus";src:url(font-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+
+/* COLORS */
+:root{
+  --paper:#efe8da;
+  --ink:#17110d;
+  --crimson:#b3262b;
+  --water:#d3dcdd;
+  --cream:#fbf4e4;
+  --edge:max(5vw,20px);
+  color-scheme:light;
+}
+
+/* BASICS */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.125rem/1.6 "Iowan Old Style","Gentium Book Plus",Palatino,Georgia,serif;--bg:var(--paper);--fg:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3vw,2.25rem)}
+p{margin:.6em 0 0;max-width:36em;text-wrap:pretty}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* TOP MENU */
+header{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.3rem var(--edge);position:relative;z-index:2}
+.name{text-transform:uppercase;letter-spacing:.2em;text-decoration:none;white-space:nowrap}
+header nav a{text-decoration:none;font-style:italic}
+header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
+.wide{display:flex;gap:clamp(1rem,2.2vw,2.2rem);white-space:nowrap}
+.small-menu{display:none}
+summary{cursor:pointer;list-style:none;font-style:italic;padding:.6rem 0}
+summary::-webkit-details-marker{display:none}
+@media(max-width:960px){
+  .wide{display:none}
+  .small-menu{display:block}
+  header{padding-block:.7rem}
+  .small-menu nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:.5rem var(--edge) 2rem;border-bottom:1px solid var(--fg)}
+  .small-menu nav a{display:block;font-size:1.75rem;line-height:1.2;padding:.5rem 0}
+}
+
+/* TITLES: small and quiet, so the work comes first */
+h1{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+h2{font-size:1.35rem}
+main>h1{padding:clamp(1.5rem,4vw,3rem) var(--edge) 0}
+.caption{text-align:center;padding:clamp(2.5rem,5vw,4rem) var(--edge) clamp(5rem,10vw,9rem)}
+.caption p{margin-inline:auto}
+.caption .lead{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.45;max-width:24em;margin-top:1.4rem}
+.sample{font-style:italic;max-width:none;margin:.5rem 0 0;padding:0 var(--edge)}
+
+/* A FRAMED WORK ON THE WALL */
+.frame{background:#fffdf8;padding:clamp(1.4rem,3.2vw,3rem);border:clamp(7px,.7vw,10px) solid var(--ink);
+  box-shadow:inset 0 2px 7px rgba(23,17,13,.28),0 2px 3px rgba(23,17,13,.25),0 26px 44px -14px rgba(23,17,13,.42)}
+.frame img{width:100%}
+.hang{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(3.5rem,9vw,8rem) var(--edge)}
+.hang .frame{width:min(80vw,30rem);margin-bottom:clamp(2rem,3.5vw,3rem)}
+.hang p{margin:.15rem 0 0}
+
+/* COLLECT */
+.works{display:grid;grid-template-columns:1fr 1fr}
+.works .big{grid-column:1/-1}
+.works .small .frame{width:min(100%,21rem)}
+.hang .buy{display:inline-block;margin-top:.9rem;padding:.6rem 1rem;font-style:italic}
+@media(max-width:700px){.works{grid-template-columns:1fr}.works .small .frame{width:min(66vw,21rem)}}
+
+/* EXHIBITIONS: one work, alone in a room */
+.exhibitions{--bg:#a62328;--fg:var(--cream)}
+.room{position:relative;display:grid;justify-items:center;padding:clamp(2rem,4vw,3.5rem) var(--edge) 0;
+  background:radial-gradient(ellipse 58% 36% at 50% 37%,#c5383a,transparent),linear-gradient(var(--bg) calc(100% - 6.5rem),#6d1419 calc(100% - 6.5rem),#7d181d)}
+.room .frame{width:min(74vw,27rem,58vh);margin-bottom:11rem}
+.bench{position:absolute;bottom:2.2rem;width:min(62vw,24rem);filter:drop-shadow(0 10px 7px rgba(23,17,13,.45))}
+.exhibitions .caption{background:var(--paper);color:var(--ink)}
+
+/* BAR & LOUNGE */
+.bar{--bg:var(--ink);--fg:var(--cream);color-scheme:dark}
+.night{width:100%;max-height:74vh;object-fit:contain}
+
+/* NEWS */
+.news{--bg:var(--water)}
+.list{padding:clamp(3.5rem,9vw,8rem) var(--edge) clamp(6rem,16vw,14rem)}
+.list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem;padding:1.6rem 0;border-top:1px solid rgba(23,17,13,.35)}
+.list li:last-child{border-bottom:1px solid rgba(23,17,13,.35)}
+.list a{font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;text-decoration:none}
+.list a:hover{text-decoration:underline;text-decoration-thickness:1px}
+time{font-style:italic}
+
+/* ABOUT US */
+.pond{padding-bottom:0}
+.hang.pond .frame{width:min(100%,64rem);margin:0}
+.hang.pond{padding-top:clamp(1.5rem,4vw,3rem)}
+
+/* BOTTOM OF PAGE */
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;padding:1.6rem var(--edge) 2rem;font-size:1rem;font-style:italic}
+footer a{text-decoration:none;padding:.4rem 0}
+footer a:hover{text-decoration:underline}
+footer span{padding:.4rem 0}
+@media(max-width:600px){footer span{display:none}}
+.exhibitions footer{background:var(--paper);color:var(--ink)}
