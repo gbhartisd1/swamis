@@ -3,31 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Swamis Collection</title>
-<meta name="description" content="About Swamis Collection, an online gallery of Asian art, coming soon.">
-<meta name="theme-color" content="#efe8da">
-<style>
-  html,body{margin:0;min-height:100%;background:#efe8da;color:#17110d}
-  body{font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:60px 28px;box-sizing:border-box;opacity:0;animation:fade 2.4s ease .1s forwards}
-  main{max-width:34rem;text-align:center}
-  h1{margin:0;font-weight:400;font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:.28em;text-transform:uppercase;line-height:1.2}
-  svg{width:140px;height:14px;margin:1.4rem 0}
-  p{font-size:clamp(1.05rem,2.4vw,1.25rem);line-height:1.75;margin:0 0 1.2rem}
-  .small{font-style:italic;letter-spacing:.2em;text-transform:lowercase;opacity:.8}
-  a.back{display:inline-block;margin-top:1.6rem;font-style:italic;letter-spacing:.3em;text-transform:lowercase;color:#17110d;text-decoration:none;border-bottom:1px solid rgba(23,17,13,.35);padding-bottom:.3em}
-  a.back:hover{color:#b3262b;border-bottom-color:#b3262b}
-  @keyframes fade{to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){body{animation-duration:.01s}}
-</style>
+<title>About Us — Swamis Collective</title>
+<meta name="description" content="Swamis Collective is a place to showcase and celebrate Indian and Asian art and the creatives behind it.">
+<meta name="theme-color" content="#fdfbf6">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-  <h1>Swamis<br>Collective</h1>
-  <svg viewBox="0 0 200 14" aria-hidden="true"><path d="M1 8 C40 1 100 11 199 4 C110 14 45 9 1 8Z" fill="#b3262b"/></svg>
-  <p> </p>
-  <p> A place to showcase and celebrate Indian and Asian art as well as the creatives behind it. Contact: hello@swamiscollective.com</p>
-  <p class="small">coming soon</p>
-  <a class="back" href="index.html">return to the pond</a>
+<body class="about">
+
+<!-- TOP MENU: the same on every page -->
+<header>
+  <a class="name" href="index.html">Swamis Collective</a>
+  <nav class="wide" aria-label="Main">
+      <a href="artists.html">Artists</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="collect.html">Collect</a>
+      <a href="bar.html">Bar &amp; Lounge</a>
+      <a href="news.html">News</a>
+      <a class="contact" href="mailto:hello@swamiscollective.com">Contact Us</a>
+  </nav>
+  <details class="small-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Main">
+      <a href="artists.html">Artists</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="exhibitions.html">Exhibitions</a>
+      <a href="collect.html">Collect</a>
+      <a href="bar.html">Bar &amp; Lounge</a>
+      <a href="news.html">News</a>
+      <a href="mailto:hello@swamiscollective.com">Contact Us</a>
+    </nav>
+  </details>
+</header>
+
+<main class="pair">
+<div>
+  <h1>About Us</h1>
+  <p>A place to showcase and celebrate Indian and Asian art as well as the creatives behind it.</p>
+</div>
+<img src="pond-small.webp" width="1170" height="1170" alt="A koi swimming in a pond with two red lily pads, seen from above">
 </main>
+
+<!-- BOTTOM OF PAGE: the same on every page -->
+<footer>
+  <a href="https://forms.gle/hEr4ujTmM8iDsDjn8">Join the community</a>
+  <a href="mailto:hello@swamiscollective.com">hello@swamiscollective.com</a>
+  <span>San Francisco</span>
+  <div class="social">
+    <a href="https://www.instagram.com/swamiscollective" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".5"/></svg></a>
+    <a href="https://www.youtube.com/@swamiscollective" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.8"/><path d="M10.2 9.3v5.4l4.6-2.7z"/></svg></a>
+  </div>
+</footer>
+
 </body>
 </html>

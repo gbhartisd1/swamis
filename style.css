@@ -1,0 +1,104 @@
+/* Swamis Collective: the look of every page except the pond (index.html) */
+
+@font-face{font-family:"Newsreader";src:url(font-serif.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(font-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* COLORS */
+:root{
+  --paper:#fdfbf6;
+  --ink:#17110d;
+  --quiet:#665d54;
+  --crimson:#b0262c;
+  --cream:#fbf4e4;
+  --edge:max(6.8vw,20px);
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+
+/* BASICS */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 1.125rem/1.5 var(--serif)}
+main{flex:1}
+img{display:block;width:100%;height:auto}
+h1,h2{font-weight:400;line-height:1.15;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.75rem,2.3vw,2.1rem)}
+h2{font-size:1.5rem}
+p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* TOP MENU */
+header{display:flex;align-items:center;gap:clamp(1.5rem,3vw,3rem);height:80px;padding:0 var(--edge);position:relative;z-index:2;background:var(--paper)}
+.name{font-size:1.75rem;letter-spacing:-.025em;white-space:nowrap}
+.name:hover{text-decoration:none}
+header nav{font:400 .9375rem/1.4 var(--sans)}
+.wide{flex:1;display:flex;align-items:center;gap:clamp(1.1rem,2.1vw,2.2rem);white-space:nowrap}
+.wide a{padding:.6rem 0}
+.wide [aria-current]{box-shadow:0 1px 0 var(--ink)}
+.wide .contact{margin-left:auto;padding:.7rem 1.4rem;background:var(--ink);color:var(--paper)}
+.wide .contact:hover{background:var(--crimson);text-decoration:none}
+.small-menu{display:none}
+summary{cursor:pointer;list-style:none;font:400 1rem/1.4 var(--sans);padding:.7rem 0}
+summary::-webkit-details-marker{display:none}
+@media(max-width:1000px){
+  header{justify-content:space-between;height:68px}
+  .name{font-size:1.5rem}
+  .wide{display:none}
+  .small-menu{display:block}
+  .small-menu nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:.5rem var(--edge) 2rem;border-bottom:1px solid var(--ink)}
+  .small-menu nav a{display:block;font:400 1.6rem/1.2 var(--serif);padding:.6rem 0}
+}
+
+/* ARTISTS AND COLLECT: three works to a row */
+.wall{padding:clamp(2.5rem,6vw,5.5rem) var(--edge) clamp(5rem,9vw,8rem)}
+.sample{color:var(--quiet);margin-top:.3rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4rem clamp(1rem,1.5vw,1.5rem);margin-top:clamp(2rem,3vw,2.75rem)}
+.work h2{border-top:1px solid var(--ink);margin-top:1.5rem;padding-top:1.4rem}
+.work p{color:var(--quiet);margin-top:.25rem}
+.work .buy{display:inline-block;margin-top:1.1rem;padding:.7rem 1.4rem;border:1px solid var(--ink);color:var(--ink);font:400 .9375rem/1.4 var(--sans)}
+.work .buy:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+/* EXHIBITIONS AND BAR: one work fills the page, with the title over it.
+   The background color matches the edge of the image, so the two join. */
+.hero{position:relative;overflow:hidden;height:calc(100vh - 80px);height:calc(100svh - 80px);min-height:540px;max-height:1100px;background:var(--ground);color:var(--cream)}
+.hero img{position:absolute;right:0;bottom:0;width:auto;height:100%;max-width:none}
+.hero div{position:absolute;z-index:1;left:var(--edge);top:50%;transform:translateY(-50%);width:min(30rem,34vw)}
+.hero h1{font-size:clamp(2.6rem,4.6vw,4.25rem);line-height:1.05;letter-spacing:-.025em}
+.hero p{font-size:1.3rem;margin-top:1.1rem}
+.exhibitions .hero{--ground:#b0262c}
+.exhibitions .hero img{right:7vw;height:min(96%,66vw)}
+.bar .hero{--ground:#17110d}
+.bar .hero img{height:min(100%,49vw);bottom:auto;top:50%;transform:translateY(-50%)}
+@media(max-width:1000px){
+  .hero{height:auto;min-height:calc(100svh - 68px);max-height:none;display:flex;flex-direction:column;justify-content:space-between}
+  .hero div{position:static;transform:none;width:auto;padding:3rem var(--edge) 1rem}
+  .hero img,.exhibitions .hero img{position:static;width:100%;height:auto;max-width:640px;margin:0 auto}
+  .bar .hero img{transform:none;margin-block:auto}
+}
+
+/* NEWS */
+.list{margin-top:clamp(2rem,3vw,2.75rem);border-bottom:1px solid var(--ink)}
+.list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem;padding:1.9rem 0;border-top:1px solid var(--ink)}
+.list a{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.2;letter-spacing:-.012em}
+time{color:var(--quiet)}
+
+/* ABOUT US */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6.5rem);padding:clamp(2.5rem,6vw,5.5rem) var(--edge) clamp(5rem,9vw,8rem)}
+.pair p{font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.45;margin-top:1.5rem;max-width:24em;text-wrap:pretty}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+
+/* BOTTOM OF PAGE */
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;padding:3.5rem var(--edge);background:var(--ink);color:var(--cream)}
+footer a{padding:.4rem 0}
+footer a:first-child{font-size:1.5rem}
+.social{display:flex;align-self:center;margin-right:-11px}
+.social a,footer .social a:first-child{display:block;padding:11px;font-size:1rem}
+.social svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+.social a:hover{color:#ee7a1c}
+.bar footer{border-top:1px solid #4d443c}
+@media(max-width:700px){footer{flex-direction:column}.social{align-self:flex-start;margin:.5rem 0 0 -11px}}
