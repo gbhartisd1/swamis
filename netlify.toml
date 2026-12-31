@@ -1,5 +1,7 @@
 # Netlify is only used for pull request previews. The live site is on GitHub Pages.
 [build]
-  publish = "."
+  # --unpublished: previews also show artists that are still hidden on the live site.
+  command = "bundle exec jekyll build --unpublished"
+  publish = "_site"
   # Exit 0 skips the build: no Netlify copy is made when main changes.
   ignore = '[ "$CONTEXT" = "production" ]'
