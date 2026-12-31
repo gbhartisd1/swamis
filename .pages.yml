@@ -1,0 +1,66 @@
+# The forms shown in Pages CMS (app.pagescms.org), where artists are added and edited.
+media:
+  input: uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 20MB
+content:
+  - name: artists
+    label: Artists
+    type: collection
+    path: _artists
+    filename: "{primary}.md"
+    create: {label: Add artist}
+    view:
+      primary: name
+      fields: [name, city, published]
+      default: {sort: name, order: asc}
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: city
+        label: City
+        type: string
+      - name: bio
+        label: Bio
+        type: text
+        description: Two or three short paragraphs. Leave an empty line between them.
+      - name: website
+        label: Website
+        type: string
+        description: The full address, starting with https://
+        pattern: "^https?://[^ ]+$"
+      - name: instagram
+        label: Instagram
+        type: string
+        description: Just the username, such as swamiscollective
+        pattern: "^@?[A-Za-z0-9._]+$"
+      - name: portrait
+        label: Photo of the artist
+        type: image
+      - name: works
+        label: Artwork
+        type: object
+        description: The first piece is the one shown on the Artists page.
+        list:
+          collapsible: {summary: "{index}. {title}"}
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: title
+            label: Title
+            type: string
+          - name: details
+            label: Details
+            type: string
+            description: Medium, size and year, such as Oil on canvas, 24 x 36 in, 2026
+      - name: published
+        label: Show on the website
+        type: boolean
+        default: false
+        description: Turn on only once the artist has agreed in writing to be shown.

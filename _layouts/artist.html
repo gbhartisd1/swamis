@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<main class="wall">
+<div class="profile">
+  <div>
+    <h1>{{ page.name | escape }}</h1>
+    {% if page.city and page.city != "" %}<p class="sample">{{ page.city | escape }}</p>{% endif %}
+    {% if page.bio and page.bio != "" %}<p class="bio">{{ page.bio | strip | escape | newline_to_br }}</p>{% endif %}
+    <p class="links">
+      {% if page.website and page.website != "" %}<a href="{{ page.website | escape }}" target="_blank" rel="noopener">Website</a>{% endif %}
+      {% if page.instagram and page.instagram != "" %}<a href="https://www.instagram.com/{{ page.instagram | remove: "@" | escape }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+    </p>
+  </div>
+  {% if page.portrait and page.portrait != "" %}<img src="{{ page.portrait | escape }}" alt="Portrait of {{ page.name | escape }}">{% endif %}
+</div>
+{% if page.works.size > 0 %}
+<div class="grid">
+{% for work in page.works %}
+<section class="work">
+  <img src="{{ work.image | escape }}" alt="{{ work.title | default: "Work" | escape }} by {{ page.name | escape }}">
+  {% if work.title and work.title != "" %}<h2>{{ work.title | escape }}</h2>{% endif %}
+  {% if work.details and work.details != "" %}<p>{{ work.details | escape }}</p>{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endif %}
+</main>

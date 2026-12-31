@@ -1,0 +1,32 @@
+# Runs when a photo is uploaded: makes it web-sized, removes its location data,
+# then asks GitHub Pages to publish the smaller copy.
+name: Shrink uploaded photos
+on:
+  push:
+    branches: [main]
+    paths: ["uploads/**"]
+permissions:
+  contents: write
+  pages: write
+concurrency: shrink-photos
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: pip install --break-system-packages pillow==12.0.0
+      - run: python3 .github/shrink_photos.py uploads
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add uploads
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Shrink uploaded photos"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not publish the site by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

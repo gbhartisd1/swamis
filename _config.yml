@@ -1,0 +1,10 @@
+# GitHub Pages reads this file each time it publishes the site.
+# Each file in _artists becomes a page at /artist/their-name/
+collections:
+  artists:
+    output: true
+    permalink: /artist/:name/
+defaults:
+  - scope: {path: "", type: artists}
+    values: {layout: artist}
+exclude: [Gemfile, Gemfile.lock, netlify.toml, vendor]
